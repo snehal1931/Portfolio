@@ -1,0 +1,37 @@
+import { Section } from '../components/Section';
+import { Card } from '../components/Card';
+import { SKILLS_DATA } from '../data/portfolioData';
+
+export function Skills() {
+  return (
+    <Section id="skills" title="Technical Skills" description="Technologies and tools I use to build scalable solutions.">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {SKILLS_DATA.map((skillGroup, index) => {
+          const Icon = skillGroup.icon;
+          return (
+            <Card key={index} className="flex flex-col gap-6">
+              <div className="flex items-center gap-4">
+                <div className="p-3 bg-primary/10 rounded-xl text-primary">
+                  <Icon className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-heading font-semibold text-text">
+                  {skillGroup.category}
+                </h3>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {skillGroup.skills.map((skill, i) => (
+                  <span 
+                    key={i}
+                    className="px-3 py-1 bg-white/5 rounded-lg text-sm font-medium text-muted border border-white/5"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </Card>
+          );
+        })}
+      </div>
+    </Section>
+  );
+}

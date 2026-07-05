@@ -1,0 +1,102 @@
+import { useState, useEffect } from 'react';
+import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
+import { Menu, X, Mail } from 'lucide-react';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { cn } from '../utils/cn';
+
+const navLinks = [
+  { name: 'About', href: '#about' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Contact', href: '#contact' },
+];
+
+export function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setIsScrolled(latest > 50);
+  });
+
+  return (
+    <motion.header
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.6 }}
+      className={cn(
+        "fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent",
+        isScrolled ? "bg-background/80 backdrop-blur-md border-white/5 py-4" : "bg-transparent py-6"
+      )}
+    >
+      <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex items-center justify-between">
+        <a href="#" className="text-2xl font-heading font-bold text-text tracking-tighter">
+          AM<span className="text-primary">.</span>
+        </a>
+
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex items-center gap-8">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className="text-sm font-medium text-muted hover:text-text transition-colors"
+            >
+              {link.name}
+            </a>
+          ))}
+        </nav>
+
+        <div className="hidden md:flex items-center gap-4">
+          <a href="https://github.com" target="_blank" rel="noreferrer" className="text-muted hover:text-text transition-colors">
+            <FaGithub className="w-5 h-5" />
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="text-muted hover:text-text transition-colors">
+            <FaLinkedin className="w-5 h-5" />
+          </a>
+        </div>
+
+        {/* Mobile Menu Toggle */}
+        <button
+          className="md:hidden text-text"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        >
+          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
+      </div>
+
+      {/* Mobile Nav */}
+      {mobileMenuOpen && (
+        <motion.div
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: 'auto' }}
+          exit={{ opacity: 0, height: 0 }}
+          className="md:hidden bg-card border-b border-white/5 px-6 py-4"
+        >
+          <div className="flex flex-col gap-4">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className="text-lg font-medium text-muted hover:text-text"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {link.name}
+              </a>
+            ))}
+            <div className="flex items-center gap-4 pt-4 border-t border-white/5">
+              <a href="https://github.com" target="_blank" rel="noreferrer" className="text-muted hover:text-text">
+                <FaGithub className="w-6 h-6" />
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="text-muted hover:text-text">
+                <FaLinkedin className="w-6 h-6" />
+              </a>
+            </div>
+          </div>
+        </motion.div>
+      )}
+    </motion.header>
+  );
+}

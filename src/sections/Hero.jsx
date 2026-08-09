@@ -1,140 +1,150 @@
-import { motion } from 'framer-motion';
-import { Download, ArrowRight } from 'lucide-react';
-import { Button } from '../components/Button';
-import { HERO_DATA } from '../data/portfolioData';
-import heroImage from '../assets/profile.jpeg';
+import { motion } from "framer-motion";
+import { Download, ArrowRight } from "lucide-react";
+import { Button } from "../components/Button";
+import { HERO_DATA } from "../data/portfolioData";
+import heroImage from "../assets/profile.jpeg";
 
 export function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Abstract Background Visualization */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[128px] mix-blend-screen" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-[128px] mix-blend-screen" />
+      {/* Background Glow */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[140px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-[140px]" />
       </div>
 
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center z-10 w-full">
-        
-        {/* Left Content */}
+      <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+
+        {/* LEFT SIDE */}
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
+          initial={{ opacity: 0, x: -60 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex flex-col gap-6"
+          transition={{ duration: 0.8 }}
         >
-          <div>
-            <motion.h1 
-              className="text-5xl md:text-7xl font-heading font-bold tracking-tight text-text mb-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.8 }}
-            >
-              {HERO_DATA.name}.
-            </motion.h1>
-            <motion.h2 
-              className="text-2xl md:text-3xl font-heading text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-highlight font-semibold"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.8 }}
-            >
-              {HERO_DATA.title}
-            </motion.h2>
-          </div>
-          
-          <motion.p 
-            className="text-lg md:text-xl text-muted max-w-lg leading-relaxed"
+          <motion.h1
+            className="text-5xl md:text-7xl font-bold mb-5 text-text"
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+          >
+            {HERO_DATA.name}.
+          </motion.h1>
+
+          <motion.h2
+            className="text-2xl md:text-3xl font-semibold bg-gradient-to-r from-primary via-secondary to-highlight bg-clip-text text-transparent mb-6"
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.35 }}
+          >
+            {HERO_DATA.title}
+          </motion.h2>
+
+          <motion.p
+            className="text-lg leading-8 text-body max-w-xl"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
+            transition={{ delay: 0.45 }}
           >
             {HERO_DATA.intro}
           </motion.p>
 
-          <motion.div 
-            className="flex flex-wrap items-center gap-4 mt-4"
+          <motion.div
+            className="flex flex-wrap gap-4 mt-10"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
+            transition={{ delay: 0.6 }}
           >
-            <Button size="lg" onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}>
+            <Button
+              size="lg"
+              onClick={() =>
+                document
+                  .getElementById("projects")
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
+            >
               View Projects
-              <ArrowRight className="w-5 h-5 ml-2" />
+              <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
+
             <Button variant="secondary" size="lg">
-              <Download className="w-5 h-5 mr-2" />
+              <Download className="mr-2 w-5 h-5 text-body" />
               Resume
             </Button>
-            <Button variant="ghost" size="lg" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>
+
+            <Button
+              variant="ghost"
+              size="lg"
+              onClick={() =>
+                document
+                  .getElementById("contact")
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
+            >
               Contact Me
             </Button>
           </motion.div>
         </motion.div>
 
-        {/* Right Content - Profile Image */}
+        {/* RIGHT SIDE */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{
             opacity: 1,
             scale: 1,
-            y: [0, -10, 0]
+            y: [0, -10, 0],
           }}
           transition={{
-            opacity: { duration: 1, delay: 0.2 },
-            scale: { duration: 1, delay: 0.2 },
+            opacity: { duration: 0.8 },
+            scale: { duration: 0.8 },
             y: {
               duration: 4,
               repeat: Infinity,
-              ease: "easeInOut"
-            }
+              ease: "easeInOut",
+            },
           }}
-          className="hidden lg:flex justify-center items-center relative h-[500px]"
+          className="hidden lg:flex justify-center items-center relative h-[520px]"
         >
-          {/* Glow */}
-          <div className="absolute w-96 h-96 rounded-full bg-gradient-to-r from-primary/30 via-secondary/20 to-highlight/20 blur-3xl"></div>
 
-          {/* Purple Glow */}
+          {/* Glow */}
           <div className="absolute w-[430px] h-[430px] rounded-full bg-primary/20 blur-[100px]" />
 
           {/* Rotating Gradient Ring */}
           <motion.div
             animate={{ rotate: 360 }}
             transition={{
-              duration: 18,
+              duration: 20,
               repeat: Infinity,
-              ease: "linear"
+              ease: "linear",
             }}
-            className="absolute w-[410px] h-[410px] rounded-full p-[3px] bg-gradient-to-r from-violet-500 via-blue-500 to-purple-500"
+            className="absolute w-[420px] h-[420px] rounded-full bg-gradient-to-r from-primary via-secondary to-highlight p-[3px]"
           >
-            <div className="w-full h-full rounded-full bg-[#060816]" />
+            <div className="w-full h-full rounded-full bg-background" />
           </motion.div>
 
-          {/* Second Ring */}
+          {/* Outer Ring */}
           <motion.div
             animate={{ rotate: -360 }}
             transition={{
-              duration: 25,
+              duration: 30,
               repeat: Infinity,
-              ease: "linear"
+              ease: "linear",
             }}
-            className="absolute w-[445px] h-[445px] rounded-full border border-primary/20"
+            className="absolute w-[455px] h-[455px] rounded-full border border-primary/20"
           />
 
-          {/* Profile Image */}
+          {/* Image */}
           <motion.img
             src={heroImage}
             alt="Snehal Patil"
             whileHover={{
               scale: 1.05,
-              rotate: 2
             }}
             transition={{
-              duration: 0.3
+              duration: 0.3,
             }}
-            className="relative w-[360px] h-[360px] rounded-full object-cover border-[5px] border-white/10 shadow-[0_0_70px_rgba(99,102,241,0.45)]"
+            className="relative w-[360px] h-[360px] rounded-full object-cover border-[5px] border-border shadow-[0_0_80px_rgba(79,70,229,0.45)]"
           />
-
         </motion.div>
-
       </div>
     </section>
   );

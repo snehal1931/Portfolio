@@ -15,7 +15,7 @@ export function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ delay: index * 0.1, duration: 0.5 }}
-            className="group rounded-2xl bg-card border border-white/5 overflow-hidden flex flex-col h-full hover:border-primary/50 transition-colors"
+            className="group rounded-2xl bg-card border border-border overflow-hidden flex flex-col h-full hover:border-primary/50 transition-colors"
           >
             <div className="relative overflow-hidden h-64">
               <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent z-10" />
@@ -26,7 +26,7 @@ export function Projects() {
                 loading="lazy"
               />
               <div className="absolute top-4 left-4 z-20">
-                <span className="px-3 py-1 bg-background/80 backdrop-blur-md rounded-full text-xs font-medium text-text border border-white/10 flex items-center gap-1.5">
+                <span className="px-3 py-1 bg-background/80 backdrop-blur-md rounded-full text-xs font-medium text-nav border border-border flex items-center gap-1.5">
                   <Tag className="w-3 h-3" />
                   {project.category}
                 </span>
@@ -35,12 +35,12 @@ export function Projects() {
             
             <div className="p-6 md:p-8 flex flex-col flex-grow z-20 -mt-6">
               <h3 className="text-2xl font-heading font-bold text-text mb-3">{project.title}</h3>
-              <p className="text-muted mb-6 flex-grow">{project.description}</p>
+              <p className="text-body mb-6 flex-grow">{project.description}</p>
               
               <div className="space-y-6">
                 <div>
                   <h4 className="text-sm font-semibold text-text mb-3">Key Features:</h4>
-                  <ul className="list-disc list-inside text-sm text-muted space-y-1">
+                  <ul className="list-disc list-inside text-sm text-body space-y-1">
                     {project.features.map((feature, i) => (
                       <li key={i}>{feature}</li>
                     ))}
@@ -49,18 +49,18 @@ export function Projects() {
                 
                 <div className="flex flex-wrap gap-2">
                   {project.techStack.map((tech, i) => (
-                    <span key={i} className="px-2.5 py-1 bg-white/5 rounded-md text-xs font-medium text-text">
+                    <span key={i} className="px-2.5 py-1 bg-background border border-border rounded-md text-xs font-medium text-nav">
                       {tech}
                     </span>
                   ))}
                 </div>
                 
-                <div className="flex items-center gap-4 pt-4 border-t border-white/5">
+                <div className="flex items-center gap-4 pt-4 border-t border-border">
                   <a 
                     href={project.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2 text-sm font-medium text-muted hover:text-text transition-colors"
+                    className="flex items-center gap-2 text-sm font-medium text-body hover:text-text transition-colors"
                   >
                     <FaGithub className="w-4 h-4" />
                     Source
@@ -69,7 +69,7 @@ export function Projects() {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors ml-auto"
+                    className="flex items-center gap-2 text-sm font-medium text-primary hover:text-[#4338CA] transition-colors ml-auto"
                   >
                     <ExternalLink className="w-4 h-4" />
                     Live Demo

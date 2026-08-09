@@ -18,7 +18,7 @@ export function Section({ id, className, children, title, description }) {
             </h2>
           )}
           {description && (
-            <p className="text-muted text-lg max-w-2xl">
+            <p className="text-body text-lg max-w-2xl">
               {description}
             </p>
           )}

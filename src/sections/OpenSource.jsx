@@ -25,11 +25,11 @@ export function OpenSource() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-card border border-white/5 rounded-2xl p-6 flex flex-col items-center justify-center text-center hover:border-white/10 transition-colors"
+                className="bg-card border border-border shadow-sm rounded-2xl p-6 flex flex-col items-center justify-center text-center hover:border-border transition-colors"
               >
                 <Icon className={`w-8 h-8 mb-3 ${stat.color}`} />
                 <h4 className="text-2xl font-bold text-text mb-1">{stat.value}</h4>
-                <p className="text-xs font-medium text-muted">{stat.label}</p>
+                <p className="text-xs font-medium text-body">{stat.label}</p>
               </motion.div>
             );
           })}
@@ -63,19 +63,19 @@ export function OpenSource() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="bg-card/50 border border-white/5 p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-card transition-colors"
+              className="bg-card/50 border border-border shadow-sm p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-card transition-colors"
             >
               <div>
                 <a href="#" className="text-lg font-heading font-semibold text-primary hover:underline mb-1 inline-block">
                   {contrib.repo}
                 </a>
-                <p className="text-sm text-muted">{contrib.desc}</p>
+                <p className="text-sm text-body">{contrib.desc}</p>
               </div>
               <div className="flex flex-row sm:flex-col items-center sm:items-end gap-2 sm:gap-1 shrink-0">
                 <span className="px-2 py-1 bg-success/10 text-success text-xs font-medium rounded">
                   {contrib.status}
                 </span>
-                <span className="text-xs font-mono text-muted/80">{contrib.pr}</span>
+                <span className="text-xs font-mono text-muted">{contrib.pr}</span>
               </div>
             </motion.div>
           ))}

@@ -14,7 +14,7 @@ export function Skills() {
                 <div className="p-3 bg-primary/10 rounded-xl text-primary">
                   <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-heading font-semibold text-text">
+                <h3 className="text-xl font-heading font-semibold text-subheading">
                   {skillGroup.category}
                 </h3>
               </div>
@@ -22,7 +22,7 @@ export function Skills() {
                 {skillGroup.skills.map((skill, i) => (
                   <span 
                     key={i}
-                    className="px-3 py-1 bg-white/5 rounded-lg text-sm font-medium text-muted border border-white/5"
+                    className="px-3 py-1 bg-background rounded-lg text-sm font-medium text-body border border-border shadow-sm"
                   >
                     {skill}
                   </span>

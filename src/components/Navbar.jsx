@@ -28,7 +28,7 @@ export function Navbar() {
       transition={{ duration: 0.6 }}
       className={cn(
         "fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent",
-        isScrolled ? "bg-background/80 backdrop-blur-md border-white/5 py-4" : "bg-transparent py-6"
+        isScrolled ? "bg-background/80 backdrop-blur-md border-border py-4" : "bg-transparent py-6"
       )}
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex items-center justify-between">
@@ -42,7 +42,7 @@ export function Navbar() {
             <a
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-muted hover:text-text transition-colors"
+              className="text-sm font-medium text-nav hover:text-primary transition-colors"
             >
               {link.name}
             </a>
@@ -50,10 +50,10 @@ export function Navbar() {
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
-          <a href="https://github.com" target="_blank" rel="noreferrer" className="text-muted hover:text-text transition-colors">
+          <a href="https://github.com" target="_blank" rel="noreferrer" className="text-nav hover:text-primary transition-colors">
             <FaGithub className="w-5 h-5" />
           </a>
-          <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="text-muted hover:text-text transition-colors">
+          <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="text-nav hover:text-primary transition-colors">
             <FaLinkedin className="w-5 h-5" />
           </a>
         </div>
@@ -73,24 +73,24 @@ export function Navbar() {
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}
           exit={{ opacity: 0, height: 0 }}
-          className="md:hidden bg-card border-b border-white/5 px-6 py-4"
+          className="md:hidden bg-card border-b border-border px-6 py-4"
         >
           <div className="flex flex-col gap-4">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="text-lg font-medium text-muted hover:text-text"
+                className="text-lg font-medium text-nav hover:text-primary"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {link.name}
               </a>
             ))}
-            <div className="flex items-center gap-4 pt-4 border-t border-white/5">
-              <a href="https://github.com" target="_blank" rel="noreferrer" className="text-muted hover:text-text">
+            <div className="flex items-center gap-4 pt-4 border-t border-border">
+              <a href="https://github.com" target="_blank" rel="noreferrer" className="text-nav hover:text-primary">
                 <FaGithub className="w-6 h-6" />
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="text-muted hover:text-text">
+              <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="text-nav hover:text-primary">
                 <FaLinkedin className="w-6 h-6" />
               </a>
             </div>

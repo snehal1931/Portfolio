@@ -33,19 +33,19 @@ export function Experience() {
                 className={`relative flex flex-col md:flex-row items-start ${isEven ? 'md:flex-row-reverse' : ''}`}
               >
                 {/* Timeline Node */}
-                <div className="absolute left-4 md:left-1/2 w-12 h-12 bg-background border border-white/10 rounded-full flex items-center justify-center -translate-x-1/2 z-10 text-primary shadow-lg shadow-background">
+                <div className="absolute left-4 md:left-1/2 w-12 h-12 bg-background border border-primary/20 rounded-full flex items-center justify-center -translate-x-1/2 z-10 text-primary shadow-lg shadow-background">
                   {getTypeIcon(item.type)}
                 </div>
 
                 {/* Content */}
                 <div className={`ml-16 md:ml-0 md:w-1/2 ${isEven ? 'md:pl-12' : 'md:pr-12'}`}>
-                  <div className={`bg-card p-6 rounded-2xl border border-white/5 hover:border-primary/30 transition-colors ${isEven ? 'text-left' : 'md:text-right text-left'}`}>
-                    <span className="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium mb-3">
+                  <div className={`bg-card p-6 rounded-2xl border border-border shadow-sm hover:border-primary/30 transition-colors ${isEven ? 'text-left' : 'md:text-right text-left'}`}>
+                    <span className="inline-block px-3 py-1 bg-slate-100 text-muted border border-border rounded-full text-xs font-medium mb-3">
                       {item.date}
                     </span>
                     <h3 className="text-xl font-heading font-bold text-text mb-1">{item.title}</h3>
-                    <h4 className="text-muted font-medium mb-4">{item.company}</h4>
-                    <p className="text-sm text-muted leading-relaxed">
+                    <h4 className="text-primary font-medium mb-4">{item.company}</h4>
+                    <p className="text-sm text-body leading-relaxed">
                       {item.description}
                     </p>
                   </div>

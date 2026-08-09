@@ -5,7 +5,7 @@ export function Card({ className, children, hover = true, ...props }) {
   return (
     <motion.div
       className={cn(
-        "bg-card rounded-2xl border border-white/5 p-6 md:p-8",
+        "bg-card rounded-2xl border border-border shadow-sm p-6 md:p-8",
         className
       )}
       whileHover={hover ? { y: -8, transition: { duration: 0.2 } } : undefined}

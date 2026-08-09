@@ -8,13 +8,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#050816',
-        card: '#111827',
-        primary: '#6366F1',
-        secondary: '#8B5CF6',
-        highlight: '#06B6D4',
-        text: '#F8FAFC',
-        muted: '#94A3B8',
+        background: '#F8FAFC',
+        card: '#FFFFFF',
+        primary: '#4F46E5',
+        secondary: '#7C3AED',
+        highlight: '#2563EB',
+        text: '#0F172A',
+        muted: '#64748B',
+        body: '#475569',
+        subheading: '#1E293B',
+        nav: '#334155',
+        border: '#E2E8F0',
         success: '#22C55E',
       },
       fontFamily: {

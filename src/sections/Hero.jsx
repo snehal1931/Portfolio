@@ -66,10 +66,12 @@ export function Hero() {
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
 
-            <Button variant="secondary" size="lg">
-              <Download className="mr-2 w-5 h-5 text-body" />
-              Resume
-            </Button>
+            <a href="/resume.pdf" download="Snehal_Patil_Resume.pdf">
+              <Button variant="secondary" size="lg">
+                <Download className="mr-2 w-5 h-5 text-body" />
+                Resume
+              </Button>
+            </a>
 
             <Button
               variant="ghost"

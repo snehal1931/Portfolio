@@ -50,10 +50,10 @@ export function Navbar() {
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
-          <a href="https://github.com" target="_blank" rel="noreferrer" className="text-nav hover:text-primary transition-colors">
+          <a href="https://github.com/snehal1931" target="_blank" rel="noreferrer" className="text-nav hover:text-primary transition-colors">
             <FaGithub className="w-5 h-5" />
           </a>
-          <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="text-nav hover:text-primary transition-colors">
+          <a href="https://www.linkedin.com/in/snehal-patil-762373376/" target="_blank" rel="noreferrer" className="text-nav hover:text-primary transition-colors">
             <FaLinkedin className="w-5 h-5" />
           </a>
         </div>
@@ -87,10 +87,10 @@ export function Navbar() {
               </a>
             ))}
             <div className="flex items-center gap-4 pt-4 border-t border-border">
-              <a href="https://github.com" target="_blank" rel="noreferrer" className="text-nav hover:text-primary">
+              <a href="https://github.com/snehal1931" target="_blank" rel="noreferrer" className="text-nav hover:text-primary">
                 <FaGithub className="w-6 h-6" />
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="text-nav hover:text-primary">
+              <a href="https://www.linkedin.com/in/snehal-patil-762373376/" target="_blank" rel="noreferrer" className="text-nav hover:text-primary">
                 <FaLinkedin className="w-6 h-6" />
               </a>
             </div>

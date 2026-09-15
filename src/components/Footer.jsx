@@ -6,16 +6,16 @@ export function Footer() {
     <footer className="border-t border-border py-12 bg-background mt-24">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="text-muted text-sm flex flex-col gap-1 items-center md:items-start">
-          <p>© {new Date().getFullYear()} Alex Mercer. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Snehal Patil. All rights reserved.</p>
           <p>Built with React & Tailwind CSS.</p>
         </div>
         
         <div className="flex flex-col items-center gap-4">
            <div className="flex items-center gap-4">
-            <a href="https://github.com" className="text-body hover:text-primary transition-colors">
+            <a href="https://github.com/snehal1931" target="_blank" rel="noreferrer" className="text-body hover:text-primary transition-colors">
               <FaGithub className="w-5 h-5" />
             </a>
-            <a href="https://linkedin.com" className="text-body hover:text-primary transition-colors">
+            <a href="https://www.linkedin.com/in/snehal-patil-762373376/" target="_blank" rel="noreferrer" className="text-body hover:text-primary transition-colors">
               <FaLinkedin className="w-5 h-5" />
             </a>
             <a href="https://twitter.com" className="text-body hover:text-primary transition-colors">

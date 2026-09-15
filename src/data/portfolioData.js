@@ -2,74 +2,73 @@ import { Code2, Brain, Database, Globe, Cpu, Server, Terminal, Wrench } from 'lu
 
 export const HERO_DATA = {
   name: "Snehal Patil",
-  title: "AI & Machine Learning Student | Java Developer | Open Source Contributor",
-  intro: "AI & Machine Learning student passionate about designing intelligent systems and solving real-world challenges through data-driven solutions. Skilled in Java, Python, Machine Learning, and Data Structures & Algorithms, with a strong interest in deep learning, computer vision, and software engineering.",
+  title: "AI/ML Student | Software Developer | Continuous Learner",
+  intro:
+    "I’m an AI & Machine Learning student passionate about exploring intelligent technologies and building practical software solutions. I enjoy working across machine learning, data analytics, and software development while continuously learning and solving real-world problems.",
 };
 
 
 export const ABOUT_DATA = {
   intro:
-    "I am an AI & Machine Learning student with a strong interest in building intelligent applications and solving real-world problems through technology. I enjoy combining machine learning with software engineering to create impactful, scalable solutions while continuously expanding my technical knowledge.",
+    "I am an AI & Machine Learning student who enjoys exploring new technologies and turning ideas into practical solutions. My interests span machine learning, data analytics, software development, and problem solving. I believe in learning by building and continuously improving through projects, experimentation, and real-world challenges.",
 
   objective:
-    "Seeking internship opportunities in Artificial Intelligence, Machine Learning, and Software Engineering where I can apply my technical skills, contribute to meaningful projects, learn from experienced engineers, and grow as a future AI Engineer.",
+    "My goal is to grow as an AI/ML and software developer by building meaningful products, strengthening my technical skills, and continuously exploring emerging technologies.",
 
   highlights: [
     "Artificial Intelligence",
     "Machine Learning",
-    "Java Development",
-    "Data Structures & Algorithms",
-    "Software Engineering",
-    "Open Source",
+    "Data Analytics",
+    "Software Development",
     "Problem Solving",
-    "Leadership",
-    "Continuous Learning"
+    "Continuous Learning",
+    "Exploring New Technologies",
+    "Leardership"
   ]
 };
 
 export const SKILLS_DATA = [
   {
-    category: "Programming Languages",
-    icon: Code2,
-    skills: [
-      "Java",
-      "Python",
-      "C",
-      "JavaScript"
-    ]
-  },
-
-  {
-    category: "AI & Machine Learning",
+    category: "Machine Learning & Data Science",
     icon: Brain,
     skills: [
+      "Python",
       "NumPy",
       "Pandas",
       "Scikit-learn",
-      "Matplotlib"
+      "Matplotlib",
+      "Machine Learning"
     ]
   },
-
   {
-    category: "Web Development",
+    category: "Programming Languages",
+    icon: Code2,
+    skills: [
+      "Python",
+      "Java",
+
+      "SQL"
+    ]
+  },
+  {
+    category: "Backend Development",
     icon: Globe,
     skills: [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "React",
-      "Tailwind CSS"
+      "Django",
+      "SpringBoot",
+      "REST API",
+      "Flask"
     ]
   },
-
   {
-    category: "Database",
+    category: "Databases",
     icon: Database,
     skills: [
-      "MySQL"
+      "MySQL",
+      "SQLite",
+      "MongoDB"
     ]
   },
-
   {
     category: "Developer Tools",
     icon: Terminal,
@@ -77,7 +76,8 @@ export const SKILLS_DATA = [
       "Git",
       "GitHub",
       "VS Code",
-      "Jupyter Notebook"
+      "Jupyter Notebook",
+      "Linux"
     ]
   }
 ];
@@ -108,31 +108,10 @@ export const PROJECTS_DATA = [
     liveUrl: "#"
   },
 
-  {
-    id: 2,
-    title: "SkillLens",
-    category: "Artificial Intelligence",
-    image: "/images/skilllens.png",
-    description:
-      "An AI-powered platform for resume analysis and skill assessment that helps users identify skill gaps and receive personalized learning recommendations.",
-    techStack: [
-      "React",
-      "Python",
-      "Flask",
-      "Machine Learning"
-    ],
-    features: [
-      "Resume Analysis",
-      "Skill Gap Detection",
-      "Learning Recommendations",
-      "Interactive Dashboard"
-    ],
-    githubUrl: "https://github.com/snehal1931/SkillLens",
-    liveUrl: "#"
-  },
+
 
   {
-    id: 3,
+    id: 2,
     title: "Phishing Detection Website",
     category: "Cybersecurity & Machine Learning",
     image: "/images/phishing.png",
@@ -156,47 +135,7 @@ export const PROJECTS_DATA = [
     liveUrl: "#"
   }
 ];
-export const EXPERIENCE_DATA = [
-  {
-    id: 1,
-    title: "Data Analytics Intern",
-    company: "Unessa Foundation",
-    date: "May 2026 - June 2026",
-    description:
-      "Completed a 4-week Data Analytics internship involving data cleaning, exploratory data analysis (EDA), data visualization, and extracting actionable insights using Python and analytics tools.",
-    type: "Internship"
-  },
 
-  {
-    id: 2,
-    title: "Open Source Contributor",
-    company: "Hacktoberfest 2025",
-    date: "October 2025",
-    description:
-      "Participated in Hacktoberfest 2025 by contributing to open-source repositories through GitHub. Collaborated with maintainers, submitted pull requests, improved project code and documentation, and strengthened Git, GitHub, and collaborative software development skills.",
-    type: "Open Source"
-  },
-
-  {
-    id: 3,
-    title: "Open Source Contributor",
-    company: "ECSoC 2026",
-    date: "2026 - Present",
-    description:
-      "Contributing to open-source projects by fixing issues, improving documentation, and collaborating with mentors and contributors using Git and GitHub.",
-    type: "Open Source"
-  },
-
-  {
-    id: 4,
-    title: "AI & Machine Learning Student",
-    company: "Walchand College of Engineering",
-    date: "2024 - Present",
-    description:
-      "Pursuing a Bachelor's degree in Artificial Intelligence & Machine Learning while building projects in Machine Learning, Java, Data Structures & Algorithms, and Web Development.",
-    type: "Education"
-  }
-];
 export const ACHIEVEMENTS_DATA = [
   {
     label: "AI/ML Projects",
@@ -207,8 +146,8 @@ export const ACHIEVEMENTS_DATA = [
     value: "2"
   },
   {
-    label: "Internships",
-    value: "1"
+    label: "Total Problems Solved on Leetcode,Codeforces,CodeChef",
+    value: "500+"
   },
   {
     label: "MHT-CET",
@@ -217,26 +156,31 @@ export const ACHIEVEMENTS_DATA = [
 ];
 
 export const CERTIFICATIONS_DATA = [
+
   {
     id: 1,
-    name: "AI & Machine Learning Bootcamp",
-    organization: "Krish Naik",
-    date: "2026 (Ongoing)",
-    link: "#"
-  },
-  {
-    id: 2,
     name: "Data Analytics Job Simulation",
     organization: "Deloitte Australia (Forage)",
     date: "2026",
     link: "#"
   },
   {
-    id: 3,
+    id: 2,
     name: "Data Visualisation: Empowering Business with Effective Insights",
     organization: "Tata Group (Forage)",
     date: "2026",
     link: "#"
+  }
+];
+
+export const LEARNING_DATA = [
+  {
+    id: 1,
+    name: "AI/ML Bootcamp",
+    organization: "Krish Naik",
+    status: "Currently Learning",
+    description:
+      "Currently strengthening practical knowledge in machine learning, deep learning, and AI through hands-on learning and projects."
   }
 ];
 

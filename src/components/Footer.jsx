@@ -1,5 +1,4 @@
-import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
-import { cn } from '../utils/cn';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 export function Footer() {
   return (
@@ -9,20 +8,20 @@ export function Footer() {
           <p>© {new Date().getFullYear()} Snehal Patil. All rights reserved.</p>
           <p>Built with React & Tailwind CSS.</p>
         </div>
-        
+
         <div className="flex flex-col items-center gap-4">
-           <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4">
             <a href="https://github.com/snehal1931" target="_blank" rel="noreferrer" className="text-body hover:text-primary transition-colors">
               <FaGithub className="w-5 h-5" />
             </a>
             <a href="https://www.linkedin.com/in/snehal-patil-762373376/" target="_blank" rel="noreferrer" className="text-body hover:text-primary transition-colors">
               <FaLinkedin className="w-5 h-5" />
             </a>
-            <a href="https://twitter.com" className="text-body hover:text-primary transition-colors">
-              <FaTwitter className="w-5 h-5" />
+            <a href="mailto:snehaldhanaji1996@gmail.com" className="text-body hover:text-primary transition-colors">
+              <span className="text-sm font-medium">Email</span>
             </a>
           </div>
-          <button 
+          <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="text-sm font-medium text-primary hover:text-primary/80 transition-colors"
           >

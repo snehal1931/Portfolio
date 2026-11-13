@@ -1,15 +1,17 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
-import { Menu, X, Mail } from 'lucide-react';
+import { Menu, X, Download } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { cn } from '../utils/cn';
 
 const navLinks = [
   { name: 'About', href: '#about' },
+  { name: 'Education', href: '#education' },
   { name: 'Skills', href: '#skills' },
   { name: 'Projects', href: '#projects' },
   { name: 'Experience', href: '#experience' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Open Source', href: '#opensource' },
+  { name: 'Contact', href: '#contact' }
 ];
 
 export function Navbar() {
@@ -17,7 +19,7 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { scrollY } = useScroll();
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
+  useMotionValueEvent(scrollY, 'change', (latest) => {
     setIsScrolled(latest > 50);
   });
 
@@ -27,16 +29,15 @@ export function Navbar() {
       animate={{ y: 0 }}
       transition={{ duration: 0.6 }}
       className={cn(
-        "fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent",
-        isScrolled ? "bg-background/80 backdrop-blur-md border-border py-4" : "bg-transparent py-6"
+        'fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent',
+        isScrolled ? 'bg-background/80 backdrop-blur-md border-border py-4' : 'bg-transparent py-6'
       )}
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex items-center justify-between">
         <a href="#" className="text-2xl font-heading font-bold text-text tracking-tighter">
-          AM<span className="text-primary">.</span>
+          SP<span className="text-primary">.</span>
         </a>
 
-        {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <a
@@ -50,6 +51,14 @@ export function Navbar() {
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
+          <a
+            href="/resume.pdf"
+            download="Snehal_Patil_Resume.pdf"
+            className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-text hover:border-primary hover:text-primary transition-colors"
+          >
+            <Download className="w-4 h-4" />
+            Resume
+          </a>
           <a href="https://github.com/snehal1931" target="_blank" rel="noreferrer" className="text-nav hover:text-primary transition-colors">
             <FaGithub className="w-5 h-5" />
           </a>
@@ -58,7 +67,6 @@ export function Navbar() {
           </a>
         </div>
 
-        {/* Mobile Menu Toggle */}
         <button
           className="md:hidden text-text"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -67,7 +75,6 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Nav */}
       {mobileMenuOpen && (
         <motion.div
           initial={{ opacity: 0, height: 0 }}
@@ -86,6 +93,15 @@ export function Navbar() {
                 {link.name}
               </a>
             ))}
+            <a
+              href="/resume.pdf"
+              download="Snehal_Patil_Resume.pdf"
+              className="inline-flex items-center gap-2 text-lg font-medium text-primary"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <Download className="w-4 h-4" />
+              Resume
+            </a>
             <div className="flex items-center gap-4 pt-4 border-t border-border">
               <a href="https://github.com/snehal1931" target="_blank" rel="noreferrer" className="text-nav hover:text-primary">
                 <FaGithub className="w-6 h-6" />

@@ -1,10 +1,11 @@
 import { Navbar } from './components/Navbar';
 import { Hero } from './sections/Hero';
 import { About } from './sections/About';
+import { Education } from './sections/Education';
 import { Skills } from './sections/Skills';
 import { Projects } from './sections/Projects';
-
-
+import { Experience } from './sections/Experience';
+import { OpenSource } from './sections/OpenSource';
 import { Achievements } from './sections/Achievements';
 import { Contact } from './sections/Contact';
 import { Footer } from './components/Footer';
@@ -20,20 +21,21 @@ function App() {
 
   return (
     <div className="relative min-h-screen">
-      {/* Scroll Progress Bar */}
       <motion.div
         className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-secondary to-highlight origin-left z-[100]"
         style={{ scaleX }}
       />
-      
+
       <Navbar />
-      
+
       <main>
         <Hero />
         <About />
+        <Education />
         <Skills />
         <Projects />
-
+        <Experience />
+        <OpenSource />
         <Achievements />
         <Contact />
       </main>

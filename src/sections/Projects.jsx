@@ -1,17 +1,75 @@
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Tag, FolderGit2 } from 'lucide-react';
+import { ExternalLink, Tag, FolderGit2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { Section } from '../components/Section';
 import { PROJECTS_DATA } from '../data/portfolioData';
 
 export function Projects() {
+  const trackRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const scrollToProject = (index) => {
+    const track = trackRef.current;
+    const card = track?.children[index];
+    if (!track || !card) return;
+
+    track.scrollTo({ left: card.offsetLeft, behavior: 'smooth' });
+  };
+
+  const handleScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const closestIndex = Array.from(track.children).reduce(
+      (closest, card, index, cards) =>
+        Math.abs(card.offsetLeft - track.scrollLeft) <
+        Math.abs(cards[closest].offsetLeft - track.scrollLeft)
+          ? index
+          : closest,
+      0
+    );
+    setActiveIndex(closestIndex);
+  };
+
   return (
     <Section
       id="projects"
       title="Featured Projects"
       description="A selection of practical backend, AI, and full-stack projects focused on engineering and problem solving."
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="mb-5 flex items-center justify-between gap-4">
+        <p className="text-sm text-body" aria-live="polite">
+          Project {activeIndex + 1} of {PROJECTS_DATA.length}
+        </p>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => scrollToProject(Math.max(0, activeIndex - 1))}
+            disabled={activeIndex === 0}
+            aria-label="Previous project"
+            className="rounded-full border border-border p-2 text-text transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToProject(Math.min(PROJECTS_DATA.length - 1, activeIndex + 1))}
+            disabled={activeIndex === PROJECTS_DATA.length - 1}
+            aria-label="Next project"
+            className="rounded-full border border-border p-2 text-text transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={trackRef}
+        onScroll={handleScroll}
+        className="relative flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-6"
+        aria-label="Featured projects carousel"
+      >
         {PROJECTS_DATA.map((project, index) => (
           <motion.div
             key={project.id}
@@ -19,7 +77,7 @@ export function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ delay: index * 0.1, duration: 0.5 }}
-            className="group rounded-2xl bg-card border border-border overflow-hidden flex flex-col h-full hover:border-primary/50 transition-colors"
+            className="group flex h-full min-w-0 basis-[88%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/50 md:basis-[calc(50%-0.75rem)]"
           >
             <div className="relative overflow-hidden h-56">
               {project.image ? (
@@ -69,14 +127,16 @@ export function Projects() {
                   <p className="text-sm text-body">{project.contribution}</p>
                 </div>
 
-                <div>
-                  <h4 className="text-sm font-semibold text-text mb-3">Key Features</h4>
-                  <ul className="list-disc list-inside text-sm text-body space-y-1">
-                    {project.features.map((feature, i) => (
-                      <li key={i}>{feature}</li>
-                    ))}
-                  </ul>
-                </div>
+                {project.features.length > 0 && (
+                  <div>
+                    <h4 className="text-sm font-semibold text-text mb-3">Key Features</h4>
+                    <ul className="list-disc list-inside text-sm text-body space-y-1">
+                      {project.features.map((feature, i) => (
+                        <li key={i}>{feature}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
                 <div className="flex flex-wrap gap-2">
                   {project.techStack.map((tech, i) => (
@@ -112,6 +172,20 @@ export function Projects() {
               </div>
             </div>
           </motion.div>
+        ))}
+      </div>
+      <div className="mt-2 flex justify-center gap-2" aria-label="Choose a project">
+        {PROJECTS_DATA.map((project, index) => (
+          <button
+            key={project.id}
+            type="button"
+            onClick={() => scrollToProject(index)}
+            aria-label={`Go to project ${index + 1}: ${project.title}`}
+            aria-current={activeIndex === index ? 'true' : undefined}
+            className={`h-2.5 rounded-full transition-all ${
+              activeIndex === index ? 'w-7 bg-primary' : 'w-2.5 bg-border hover:bg-primary/60'
+            }`}
+          />
         ))}
       </div>
     </Section>

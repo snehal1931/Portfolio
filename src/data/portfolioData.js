@@ -1,4 +1,4 @@
-import { Code2, Brain, Database, Globe, Cpu, Server, Terminal, Wrench } from 'lucide-react';
+import { Code2, Brain, Database, Globe, Cpu, Terminal } from 'lucide-react';
 
 export const HERO_DATA = {
   name: 'Snehal Patil',
@@ -100,7 +100,16 @@ export const OPEN_SOURCE_DATA = [
     title: 'GitHub profile',
     description: 'Active project work, learning-oriented repositories, and open-source participation through GitHub.',
     link: 'https://github.com/snehal1931',
-    repositories: ['SchemaSentinel', 'Cognilend', 'mern-employee-records', 'Portfolio']
+    repositories: [
+      'SchemaSentinel',
+      'Cognilend',
+      'mern-employee-records',
+      'ResQNet',
+      'Phishing-detection-Website',
+      'engineering-component-management-system',
+      'SkillLens',
+      'Portfolio'
+    ]
   }
 ];
 
@@ -174,6 +183,92 @@ export const PROJECTS_DATA = [
     githubUrl: 'https://github.com/snehal1931/mern-employee-records',
     liveUrl: null,
     status: 'Completed'
+  },
+  {
+    id: 4,
+    title: 'ResQNet',
+    category: 'Offline-First Emergency Response',
+    image: '/images/resqnet.png',
+    description:
+      'An offline-first emergency response app that uses a peer-to-peer phone mesh to relay SOS messages and on-device AI to help prioritize triage when connectivity is unavailable.',
+    problem:
+      'During disasters, internet and cellular networks can become unavailable, making it difficult for victims and responders to exchange urgent information.',
+    contribution:
+      'Developed the Flutter application and its emergency-response workflows, combining peer-to-peer communication, local persistence, maps, and on-device triage scoring.',
+    techStack: ['Flutter', 'Dart', 'Python', 'scikit-learn', 'SQLite'],
+    features: [
+      'Peer-to-peer SOS message relay',
+      'Store-and-forward synchronization',
+      'On-device AI severity scoring',
+      'Victim, rescuer, and admin experiences',
+      'Offline-capable maps and local message storage'
+    ],
+    githubUrl: 'https://github.com/snehal1931/ResQNet',
+    liveUrl: null,
+    status: 'Project'
+  },
+  {
+    id: 5,
+    title: 'Phishing Detection Website',
+    category: 'AI & Cybersecurity',
+    image: '/images/phishing.png',
+    description:
+      'A web application that analyzes URL features and combines an explainable Random Forest model with an optional Gemini reasoning layer to assess potential phishing links.',
+    problem:
+      'A phishing verdict is more useful when users can inspect why a URL was flagged, and when the scanner can still provide a result if an external AI service is unavailable.',
+    contribution:
+      'Built the URL scanning workflow, feature extraction and model-backed prediction, with a transparent local-model fallback and saved scan history.',
+    techStack: ['Python', 'Django', 'scikit-learn', 'Gemini API', 'SQLite', 'Bootstrap'],
+    features: [
+      'URL analysis using extracted features',
+      'Random Forest prediction with offline fallback',
+      'Explainable results and safety guidance',
+      'Per-user scan history',
+      'Admin analytics dashboard'
+    ],
+    githubUrl: 'https://github.com/snehal1931/Phishing-detection-Website',
+    liveUrl: null,
+    status: 'Project'
+  },
+  {
+    id: 6,
+    title: 'Engineering Design & Component Management System (EDCMS)',
+    category: 'Java Backend',
+    image: null,
+    description:
+      'A Java 21 and Spring Boot REST API for managing engineering components, versioned assemblies and bills of materials, dependency graphs, and compatibility rules.',
+    problem:
+      'Engineering teams need to track component versions and assembly contents while validating dependencies and identifying compatibility or lifecycle impacts.',
+    contribution:
+      'Backend project focused on domain modeling and REST API workflows for component lifecycle, assemblies, dependency management, compatibility checks, and impact analysis.',
+    techStack: ['Java 21', 'Spring Boot', 'Spring Data JPA', 'MySQL', 'Maven', 'JUnit 5'],
+    features: [
+      'Component and version lifecycle management',
+      'Assembly and bill-of-materials management',
+      'Dependency graph and circular dependency checks',
+      'Compatibility rules and validation',
+      'Assembly impact analysis'
+    ],
+    githubUrl: 'https://github.com/snehal1931/engineering-component-management-system',
+    liveUrl: null,
+    status: 'Project'
+  },
+  {
+    id: 7,
+    title: 'Skill Lens',
+    category: 'Project in progress',
+    image: null,
+    description:
+      'Skill Lens is listed among the requested projects, but its GitHub repository currently contains no published files or project documentation.',
+    problem:
+      'Project purpose and the problem it addresses cannot be confirmed from the currently available repository.',
+    contribution:
+      'Project details and implementation are not published in the linked repository yet.',
+    techStack: [],
+    features: [],
+    githubUrl: 'https://github.com/snehal1931/SkillLens',
+    liveUrl: null,
+    status: 'Details pending'
   }
 ];
 

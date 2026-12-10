@@ -3,6 +3,20 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    background-color: #070B16;
+  }
+
+  ::selection {
+    color: #070B16;
+    background: #22D3EE;
+  }
+
   ::-webkit-scrollbar {
     width: 8px;
   }
@@ -15,4 +29,12 @@
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-muted;
   }
+}
+
+.portfolio-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
 }

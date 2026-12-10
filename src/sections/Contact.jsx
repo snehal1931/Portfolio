@@ -67,8 +67,8 @@ export function Contact() {
   };
 
   const inputClass = (field) =>
-    `w-full bg-white border rounded-xl px-4 py-3 text-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all ${
-      errors[field] ? 'border-red-400 focus:ring-red-400' : 'border-[#CBD5E1]'
+    `w-full bg-background border rounded-xl px-4 py-3 text-text placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all ${
+      errors[field] ? 'border-red-400 focus:ring-red-400' : 'border-border'
     }`;
 
   return (
@@ -153,7 +153,7 @@ export function Contact() {
               </div>
 
               {status === 'error' && (
-                <div className="flex items-center gap-2 text-red-500 text-sm bg-red-50 border border-red-200 rounded-xl px-4 py-3">
+                <div className="flex items-center gap-2 text-red-300 text-sm bg-red-500/10 border border-red-400/20 rounded-xl px-4 py-3">
                   <AlertCircle className="w-4 h-4 flex-shrink-0" />
                   <span>Something went wrong. Please try again or email me directly.</span>
                 </div>

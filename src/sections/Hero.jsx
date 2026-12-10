@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowDownRight, ArrowRight, Code2, Download, Sparkles } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { Button } from '../components/Button';
+import { NeuralNetwork } from '../components/NeuralNetwork';
 import { HERO_DATA } from '../data/portfolioData';
 import heroImage from '../assets/profile.jpeg';
 
@@ -80,14 +81,15 @@ export function Hero() {
           className="relative mx-auto w-full max-w-[500px]"
         >
           <div aria-hidden="true" className="absolute -inset-8 rounded-[2.5rem] bg-gradient-to-br from-primary/20 via-transparent to-secondary/20 blur-2xl" />
+          <NeuralNetwork animated className="pointer-events-none absolute -right-20 top-10 z-0 hidden h-56 w-64 opacity-70 md:block" />
 
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-card/75 p-3 shadow-2xl shadow-black/30 backdrop-blur-xl">
+          <div className="relative z-10 overflow-hidden rounded-[2rem] border border-white/10 bg-card/75 p-3 shadow-2xl shadow-black/30 backdrop-blur-xl">
             <div className="flex items-center justify-between px-3 py-3">
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-success shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Field notes / 01</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Neural field / 01</span>
               </div>
-              <span className="font-mono text-[10px] text-secondary">BUILD · LEARN · REPEAT</span>
+              <span className="font-mono text-[10px] text-secondary">IDEA → MODEL → IMPACT</span>
             </div>
 
             <div className="relative overflow-hidden rounded-[1.4rem] border border-white/10">
@@ -119,7 +121,7 @@ export function Hero() {
             </div>
 
             <div className="flex flex-wrap gap-2 px-2 pb-2 pt-3">
-              {['Java / Spring', 'Applied AI', 'Thoughtful UX'].map((item) => (
+              {['Exploring deep learning', 'Exploring GenAI', 'Java / Spring'].map((item) => (
                 <span key={item} className="rounded-full border border-border bg-background/70 px-3 py-1.5 font-mono text-[10px] text-body">
                   {item}
                 </span>

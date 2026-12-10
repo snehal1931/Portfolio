@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Tag, FolderGit2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ExternalLink, Tag, ChevronLeft, ChevronRight } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { Section } from '../components/Section';
+import { NeuralNetwork } from '../components/NeuralNetwork';
 import { PROJECTS_DATA } from '../data/portfolioData';
 
 export function Projects() {
@@ -91,10 +92,14 @@ export function Projects() {
                   />
                 </>
               ) : (
-                <div className="flex h-full items-center justify-center bg-gradient-to-br from-primary/10 via-background to-secondary/10">
-                  <div className="text-center">
-                    <FolderGit2 className="mx-auto mb-3 h-10 w-10 text-primary" />
-                    <p className="text-sm uppercase tracking-[0.18em] text-body">Project</p>
+                <div className="relative flex h-full items-center justify-center overflow-hidden bg-background">
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10" />
+                  <NeuralNetwork className="absolute inset-0 h-full w-full text-secondary opacity-75" />
+                  <div className="absolute bottom-4 left-5 z-10">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-secondary">
+                      System map / {String(index + 1).padStart(2, '0')}
+                    </p>
+                    <p className="mt-1 text-xs text-body">Signals become systems</p>
                   </div>
                 </div>
               )}

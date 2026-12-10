@@ -4,7 +4,6 @@ import { About } from './sections/About';
 import { Education } from './sections/Education';
 import { Skills } from './sections/Skills';
 import { Projects } from './sections/Projects';
-import { Experience } from './sections/Experience';
 import { OpenSource } from './sections/OpenSource';
 import { Achievements } from './sections/Achievements';
 import { Contact } from './sections/Contact';
@@ -34,7 +33,6 @@ function App() {
         <Education />
         <Skills />
         <Projects />
-        <Experience />
         <OpenSource />
         <Achievements />
         <Contact />

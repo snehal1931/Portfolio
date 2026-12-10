@@ -65,33 +65,10 @@ export const EDUCATION_DATA = [
     institution: 'Walchand College of Engineering, Sangli',
     degree: 'B.Tech',
     branch: 'Artificial Intelligence and Machine Learning',
-    start: '2023',
+    start: '2024',
     end: '2028',
     cgpa: '8.16',
     description: 'Focused on AI/ML fundamentals, software engineering, and practical project development.'
-  }
-];
-
-export const EXPERIENCE_DATA = [
-  {
-    type: 'Project Experience',
-    title: 'Backend and AI-enabled application development',
-    period: '2024 - Present',
-    details: [
-      'Building backend-heavy projects with REST APIs, schema validation, and data processing workflows.',
-      'Exploring AI/ML integration in practical systems involving decision support, anomaly detection, and data quality checks.',
-      'Working on structured projects that combine software engineering fundamentals with applied machine learning.'
-    ]
-  },
-  {
-    type: 'Collaboration',
-    title: 'Team-based technical development',
-    period: '2024 - Present',
-    details: [
-      'Participating in project work that requires clear technical discussion, implementation planning, and iterative improvement.',
-      'Collaborating on backend, database, and model-driven features while learning through direct project execution.',
-      'Using GitHub and project-based workflows to maintain code quality and share progress with collaborators.'
-    ]
   }
 ];
 

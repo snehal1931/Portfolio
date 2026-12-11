@@ -2,9 +2,9 @@ import { Code2, Brain, Database, Globe, Cpu, Terminal } from 'lucide-react';
 
 export const HERO_DATA = {
   name: 'Snehal Patil',
-  title: 'Building intelligent systems and reliable software.',
+  title: 'Building Intelligent Systems. Engineering Reliable Software.',
   intro:
-    'B.Tech AIML student at Walchand College of Engineering, Sangli. I am an aspiring Software Engineer interested in Java backend development, Spring Boot, and AI/ML engineering, with a focus on building practical and reliable applications.'
+    'Third-year B.Tech AIML student at Walchand College of Engineering, Sangli—building practical AI/ML projects and dependable Java backend software.'
 };
 
 export const ABOUT_DATA = {
@@ -36,12 +36,12 @@ export const SKILLS_DATA = [
   {
     category: 'Backend',
     icon: Globe,
-    skills: ['Spring Boot', 'REST APIs', 'Java Backend', 'Maven']
+    skills: ['Spring Boot', 'REST APIs', 'Spring Data JPA']
   },
   {
     category: 'AI/ML',
     icon: Brain,
-    skills: ['Machine Learning', 'Scikit-learn', 'NumPy', 'Pandas']
+    skills: ['Machine Learning', 'Deep Learning', 'NLP', 'Scikit-learn', 'NumPy', 'Pandas']
   },
   {
     category: 'Databases',
@@ -51,12 +51,39 @@ export const SKILLS_DATA = [
   {
     category: 'Tools',
     icon: Terminal,
-    skills: ['Git', 'GitHub', 'Docker', 'IntelliJ IDEA']
+    skills: ['Git', 'GitHub', 'Maven', 'Docker']
   },
   {
     category: 'Fundamentals',
     icon: Cpu,
     skills: ['Data Structures & Algorithms', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks']
+  }
+];
+
+export const JOURNEY_DATA = [
+  {
+    date: '2024 — 2028',
+    title: 'B.Tech · Artificial Intelligence & Machine Learning',
+    place: 'Walchand College of Engineering, Sangli',
+    detail: 'Building a foundation in AI/ML, software engineering, and problem solving. Current CGPA: 8.16.'
+  },
+  {
+    date: '2025',
+    title: 'Hacktoberfest',
+    place: 'Open-source participation',
+    detail: 'Contributed to open-source projects and learned through community collaboration.'
+  },
+  {
+    date: '15 Oct 2026',
+    title: 'Second prize · Code Vision Competition',
+    place: 'IMPETUS 2K26 · Sharad Institute of Technology, Yadrav',
+    detail: 'Recognized in the Code Vision Competition.'
+  },
+  {
+    date: 'Ongoing',
+    title: 'Applied project work',
+    place: 'AI/ML · Java backend · full-stack',
+    detail: 'Building and documenting projects including SchemaSentinel, Cognilend, ResQNet, MERN Employee Records, Phishing Detection, EDCMS, and Skill Lens. Dates are not published; project chronology is not inferred.'
   }
 ];
 
@@ -107,12 +134,12 @@ export const PROJECTS_DATA = [
       'Dataset management workflows',
       'Schema validation and consistency checks',
       'Data pipeline orchestration',
-      'Anomaly and quality detection',
+      'Anomaly detection with an evaluated ML component',
       'Backend API-driven architecture'
     ],
-    githubUrl: 'https://github.com/snehal1931/SchemaSentinel',
+    githubUrl: null,
     liveUrl: null,
-    status: 'In development'
+    status: 'Project'
   },
   {
     id: 2,
@@ -125,15 +152,20 @@ export const PROJECTS_DATA = [
       'Loan eligibility decisions need to balance business rules, model-driven prediction, and transparent review for better auditability and human oversight.',
     contribution:
       'Contributed to the design and implementation of the decisioning workflow, validation logic, explainability considerations, and risk-oriented model integration as part of a team project.',
-    techStack: ['Python', 'Machine Learning', 'Scikit-learn', 'PostgreSQL', 'REST APIs'],
+    techStack: ['Python', 'Streamlit', 'Scikit-learn', 'SQLite', 'Pandas'],
     features: [
-      'Hybrid rule-based and ML decisioning',
-      'Loan eligibility validation',
-      'Explainable decision support',
-      'Human review process',
-      'Fairness auditing and audit logging',
-      'Monte Carlo stress testing'
+      'Three-way outcomes: approve, reject, or human review',
+      'Constrained entropy tree with confidence intervals and explanations',
+      'Hash-chained audit trail and fairness dashboard',
+      'Monte Carlo stress twin kept separate from decisions'
     ],
+    workflow: [
+      { label: 'Contract checks', detail: 'Validate the application against the configured data contract before it enters the decision flow.' },
+      { label: 'Policy + lock', detail: 'Apply documented policy rules—hard rules reject, soft rules route for human review—then protect the decision path with the FR-10 lock.' },
+      { label: 'Constrained ML', detail: 'A constrained entropy tree (depth ≤ 4, ≤ 15 nodes) supplies a decision path and confidence. No headline evaluation score is published.' },
+      { label: 'Audit + fairness', detail: 'Store a hash-chained append-only audit record and run a separate disparate-impact fairness audit.' }
+    ],
+    evaluation: 'Evaluation scripts exist; committed report artifacts and verified headline scores are not published.',
     githubUrl: 'https://github.com/snehal1931/Cognilend',
     liveUrl: null,
     status: 'Project-based implementation'
@@ -233,19 +265,16 @@ export const PROJECTS_DATA = [
   {
     id: 7,
     title: 'Skill Lens',
-    category: 'Project in progress',
+    category: 'Completed project',
     image: null,
-    description:
-      'Skill Lens is listed among the requested projects, but its GitHub repository currently contains no published files or project documentation.',
-    problem:
-      'Project purpose and the problem it addresses cannot be confirmed from the currently available repository.',
-    contribution:
-      'Project details and implementation are not published in the linked repository yet.',
+    description: 'A completed project retained in the portfolio. Its public repository currently has no published source files or project documentation.',
+    problem: 'The project is complete; its specific problem statement is not documented in the publicly available repository.',
+    contribution: 'Project details and implementation records are not publicly documented yet.',
     techStack: [],
     features: [],
     githubUrl: 'https://github.com/snehal1931/SkillLens',
     liveUrl: null,
-    status: 'Details pending'
+    status: 'Completed'
   }
 ];
 
@@ -253,19 +282,21 @@ export const ACHIEVEMENTS_DATA = [
   {
     label: 'Code Vision Competition',
     value: '2nd Prize',
-    detail: 'IMPETUS 2K26 | Sharad Institute of Technology, Yadrav | 15 October 2026'
+    detail: 'IMPETUS 2K26 · Sharad Institute of Technology, Yadrav · 15 October 2026'
   },
   {
     label: 'DSA Practice',
     value: '500+',
-    detail: 'Problems solved across competitive programming practice.'
+    detail: 'Problems solved across coding practice. Browse the profile on Codolio.'
   },
   {
     label: 'Open Source Participation',
     value: 'Hacktoberfest 2025',
-    detail: 'Participated in project-based contribution and learning.'
+    detail: 'Participated in open-source contributions and community learning.'
   }
 ];
+
+export const CODING_PROFILE_URL = 'https://codolio.com/profile/tutfle';
 
 export const LEARNING_DATA = [
   {

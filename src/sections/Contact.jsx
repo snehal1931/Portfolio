@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Mail, Send, MapPin, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import emailjs from '@emailjs/browser';
@@ -14,6 +14,7 @@ const PUBLIC_KEY  = 'dgO75P_dOJqwPVYID';
 emailjs.init(PUBLIC_KEY);
 
 export function Contact() {
+  const reduceMotion = useReducedMotion();
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
   const [errors, setErrors] = useState({});
@@ -55,13 +56,13 @@ export function Contact() {
           message: formData.message,
         }
       );
-      console.log('EmailJS success:', result.status, result.text);
+      if (result.status !== 200) {
+        throw new Error('Email service returned an unexpected response.');
+      }
       setStatus('success');
       setFormData({ name: '', email: '', subject: '', message: '' });
-    } catch (err) {
-      console.error('EmailJS error status:', err.status);
-      console.error('EmailJS error text:', err.text);
-      console.error('EmailJS full error:', err);
+    } catch {
+      setErrors((previous) => ({ ...previous, submit: 'Message could not be sent. Please try again or email me directly.' }));
       setStatus('error');
     }
   };
@@ -73,19 +74,21 @@ export function Contact() {
 
   return (
     <Section id="contact" title="Get in Touch" description="I'm always open to discussing new opportunities, collaborations, or open-source projects.">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
         {/* Contact Form */}
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
+          initial={reduceMotion ? false : { opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          className="bg-card/50 backdrop-blur-xl border border-border p-8 rounded-3xl"
+          transition={{ duration: reduceMotion ? 0 : 0.45 }}
+          className="rounded-3xl border border-border bg-card/50 p-8 backdrop-blur-xl"
         >
           {status === 'success' ? (
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="flex flex-col items-center justify-center h-full py-16 text-center space-y-4"
+              role="status"
+              className="flex h-full flex-col items-center justify-center space-y-4 py-16 text-center"
             >
               <CheckCircle className="w-16 h-16 text-green-500" />
               <h3 className="text-2xl font-bold text-text">Message Sent!</h3>
@@ -109,8 +112,12 @@ export function Contact() {
                     onChange={handleChange}
                     className={inputClass('name')}
                     placeholder="John Doe"
+                    autoComplete="name"
+                    required
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'name-error' : undefined}
                   />
-                  {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
+                  {errors.name && <p id="name-error" className="mt-1 text-xs text-red-300">{errors.name}</p>}
                 </div>
                 <div className="space-y-1">
                   <label htmlFor="email" className="text-sm font-medium text-nav">Email</label>
@@ -121,8 +128,12 @@ export function Contact() {
                     onChange={handleChange}
                     className={inputClass('email')}
                     placeholder="john@example.com"
+                    autoComplete="email"
+                    required
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'email-error' : undefined}
                   />
-                  {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+                  {errors.email && <p id="email-error" className="mt-1 text-xs text-red-300">{errors.email}</p>}
                 </div>
               </div>
 
@@ -135,8 +146,11 @@ export function Contact() {
                   onChange={handleChange}
                   className={inputClass('subject')}
                   placeholder="Project Inquiry"
+                  required
+                  aria-invalid={Boolean(errors.subject)}
+                  aria-describedby={errors.subject ? 'subject-error' : undefined}
                 />
-                {errors.subject && <p className="text-red-500 text-xs mt-1">{errors.subject}</p>}
+                {errors.subject && <p id="subject-error" className="mt-1 text-xs text-red-300">{errors.subject}</p>}
               </div>
 
               <div className="space-y-1">
@@ -148,14 +162,17 @@ export function Contact() {
                   onChange={handleChange}
                   className={inputClass('message') + ' resize-none'}
                   placeholder="Hi Snehal, I'd like to discuss..."
+                  required
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? 'message-error' : undefined}
                 />
-                {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
+                {errors.message && <p id="message-error" className="mt-1 text-xs text-red-300">{errors.message}</p>}
               </div>
 
               {status === 'error' && (
-                <div className="flex items-center gap-2 text-red-300 text-sm bg-red-500/10 border border-red-400/20 rounded-xl px-4 py-3">
+                <div role="alert" className="flex items-center gap-2 rounded-xl border border-red-400/20 bg-red-500/10 px-4 py-3 text-sm text-red-300">
                   <AlertCircle className="w-4 h-4 flex-shrink-0" />
-                  <span>Something went wrong. Please try again or email me directly.</span>
+                  <span>{errors.submit || 'Message could not be sent. Please try again or email me directly.'}</span>
                 </div>
               )}
 
@@ -178,15 +195,16 @@ export function Contact() {
 
         {/* Contact Info */}
         <motion.div
-          initial={{ opacity: 0, x: 50 }}
+          initial={reduceMotion ? false : { opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
+          transition={{ duration: reduceMotion ? 0 : 0.45 }}
           className="flex flex-col justify-center space-y-8"
         >
           <div>
             <h3 className="text-2xl font-heading font-bold text-text mb-4">Let's Connect</h3>
-            <p className="text-nav leading-relaxed max-w-md">
-              Whether you have a question or just want to say hi, I'll try my best to get back to you! My inbox is always open.
+            <p className="max-w-md leading-relaxed text-nav">
+              I&apos;m actively looking for paid Software Engineering, Java Backend, and AI/ML internships. Get in touch to discuss an opportunity or project.
             </p>
           </div>
 

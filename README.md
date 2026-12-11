@@ -1,16 +1,27 @@
-# React + Vite
+# Snehal Patil — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive developer portfolio built with React, Vite, Tailwind CSS, and Framer Motion. It showcases AI/ML and Java backend work, an interactive skills inventory, project records, verified achievements, and contact options.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## Checks
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run lint
+npm run build
+```
 
-## Expanding the Oxlint configuration
+## Content and assets
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- Portfolio copy, skills, projects, achievements, and timeline: `src/data/portfolioData.js`
+- Resume download: `public/resume.pdf`
+- Project screenshots: `public/images/`
+- Profile photo: `src/assets/profile.jpeg`
+- Contact form delivery uses the existing EmailJS configuration in `src/sections/Contact.jsx`; submission errors are shown to the visitor.
+
+Project diagrams are labeled as illustrations wherever a real screenshot is not available. Skill chart values count listed items and do not represent proficiency scores.

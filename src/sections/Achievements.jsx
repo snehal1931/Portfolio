@@ -1,41 +1,53 @@
-import { motion } from 'framer-motion';
-import { Award, Trophy, Code2, Sparkles } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, Award, Code2, Trophy } from 'lucide-react';
 import { Section } from '../components/Section';
-import { Card } from '../components/Card';
-import { ACHIEVEMENTS_DATA } from '../data/portfolioData';
+import { AnimatedCount } from '../components/AnimatedCount';
+import { ACHIEVEMENTS_DATA, CODING_PROFILE_URL } from '../data/portfolioData';
+
+const icons = [Trophy, Code2, Award];
 
 export function Achievements() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <Section
       id="achievements"
-      title="Achievements & Activities"
-      description="Technical milestones, coding practice, and participation in competitive and community initiatives."
+      title="Proof of practice"
+      description="Competition recognition, consistent problem solving, and community participation—without unverified live-stat claims."
     >
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {ACHIEVEMENTS_DATA.map((item, index) => (
-          <motion.div
-            key={item.label}
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.1, duration: 0.4 }}
-          >
-            <Card className="h-full flex flex-col justify-between">
-              <div className="mb-5">
-                <div className="mb-4 inline-flex rounded-xl bg-primary/10 p-3 text-primary">
-                  {index === 0 ? <Trophy className="w-6 h-6" /> : index === 1 ? <Code2 className="w-6 h-6" /> : <Sparkles className="w-6 h-6" />}
-                </div>
-                <h4 className="text-3xl md:text-4xl font-heading font-bold text-primary mb-2">{item.value}</h4>
-                <p className="text-lg font-semibold text-text">{item.label}</p>
-              </div>
-              <div className="mt-auto flex items-center gap-2 text-sm text-body">
-                <Award className="w-4 h-4 text-primary" />
-                <span>{item.detail}</span>
-              </div>
-            </Card>
-          </motion.div>
-        ))}
+      <div className="achievement-grid">
+        {ACHIEVEMENTS_DATA.map((item, index) => {
+          const Icon = icons[index];
+          return (
+            <motion.article
+              key={item.label}
+              className={`achievement-panel achievement-panel-${index + 1}`}
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: reduceMotion ? 0 : 0.4, delay: reduceMotion ? 0 : index * 0.07 }}
+            >
+              <span className="achievement-icon"><Icon className="h-5 w-5" /></span>
+              <p className="mt-7 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{item.label}</p>
+              <h3 className="mt-2 font-heading text-3xl font-semibold leading-tight text-text sm:text-4xl">
+                {index === 1 ? <AnimatedCount value={500} suffix="+" /> : item.value}
+              </h3>
+              <p className="mt-3 text-sm leading-6 text-body">{item.detail}</p>
+            </motion.article>
+          );
+        })}
       </div>
+
+      <div className="coding-profile-callout">
+        <div>
+          <p className="eyebrow">Coding profile</p>
+          <p className="mt-2 font-heading text-lg font-medium text-text">500+ problems solved through deliberate DSA practice.</p>
+        </div>
+        <a href={CODING_PROFILE_URL} target="_blank" rel="noreferrer" className="action-button action-button-secondary">
+          Visit Codolio <ArrowUpRight className="h-4 w-4" />
+        </a>
+      </div>
+      <p className="mt-4 text-xs text-muted">No contribution heatmap or live activity figures are shown because verified live activity data is not connected.</p>
     </Section>
   );
 }

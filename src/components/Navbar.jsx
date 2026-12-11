@@ -1,15 +1,14 @@
-import { useState } from 'react';
-import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
-import { Menu, X, Download } from 'lucide-react';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useMotionValueEvent } from 'framer-motion';
+import { Download, Menu, X } from 'lucide-react';
 import { cn } from '../utils/cn';
 
 const navLinks = [
   { name: 'About', href: '#about' },
-  { name: 'Education', href: '#education' },
   { name: 'Skills', href: '#skills' },
   { name: 'Projects', href: '#projects' },
-  { name: 'Open Source', href: '#opensource' },
+  { name: 'Journey', href: '#journey' },
+  { name: 'Achievements', href: '#achievements' },
   { name: 'Contact', href: '#contact' }
 ];
 
@@ -17,107 +16,83 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { scrollY } = useScroll();
+  const reduceMotion = useReducedMotion();
 
-  useMotionValueEvent(scrollY, 'change', (latest) => {
-    setIsScrolled(latest > 50);
-  });
+  useMotionValueEvent(scrollY, 'change', (latest) => setIsScrolled(latest > 28));
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [mobileMenuOpen]);
 
   return (
     <motion.header
-      initial={{ y: -100 }}
+      initial={reduceMotion ? false : { y: -70 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.6 }}
-      className={cn(
-        'fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent',
-        isScrolled ? 'bg-background/85 backdrop-blur-xl border-border/80 py-4' : 'bg-transparent py-6'
-      )}
+      transition={{ duration: reduceMotion ? 0 : 0.45 }}
+      className={cn('site-header fixed inset-x-0 top-0 z-50', isScrolled && 'is-scrolled')}
     >
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex items-center justify-between">
-        <a href="#" className="group flex items-center gap-3 text-text">
-          <span className="grid h-10 w-10 place-items-center rounded-xl border border-primary/30 bg-primary/10 font-heading text-lg font-bold text-primary transition-colors group-hover:border-secondary/50 group-hover:text-secondary">
-            SP
-          </span>
-          <span className="hidden text-xs font-medium uppercase tracking-[0.2em] text-muted sm:block">
-            Snehal Patil
-          </span>
+      <div className="site-header-inner">
+        <a href="#home" className="brand-mark" aria-label="Snehal Patil, home">
+          <span className="brand-monogram">SP</span>
+          <span className="hidden text-xs font-medium uppercase tracking-[0.17em] text-body sm:block">Snehal Patil</span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-8">
+        <nav className="hidden items-center gap-5 lg:flex" aria-label="Main navigation">
           {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="whitespace-nowrap text-sm font-medium text-nav transition-colors hover:text-secondary"
-            >
-              {link.name}
-            </a>
+            <a key={link.name} href={link.href} className="nav-link">{link.name}</a>
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-4">
-          <a
-            href="/resume.pdf"
-            download="Snehal_Patil_Resume.pdf"
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-card/80 px-3 py-2 text-sm font-medium text-text transition-colors hover:border-primary/60 hover:text-primary"
-          >
-            <Download className="w-4 h-4" />
-            Resume
-          </a>
-          <a href="https://github.com/snehal1931" target="_blank" rel="noreferrer" aria-label="GitHub" className="text-nav hover:text-secondary transition-colors">
-            <FaGithub className="w-5 h-5" />
-          </a>
-          <a href="https://www.linkedin.com/in/snehal-patil-762373376/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="text-nav hover:text-secondary transition-colors">
-            <FaLinkedin className="w-5 h-5" />
+        <div className="hidden items-center gap-3 lg:flex">
+          <a href="/resume.pdf" download="Snehal_Patil_Resume.pdf" className="resume-link">
+            <Download className="h-4 w-4" /> Resume
           </a>
         </div>
 
         <button
+          type="button"
           aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="md:hidden text-text"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-navigation"
+          className="mobile-menu-toggle lg:hidden"
+          onClick={() => setMobileMenuOpen((open) => !open)}
         >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {mobileMenuOpen && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: 'auto' }}
-          exit={{ opacity: 0, height: 0 }}
-          className="md:hidden border-b border-border bg-background/95 px-6 py-4 backdrop-blur-xl"
-        >
-          <div className="flex flex-col gap-4">
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            initial={reduceMotion ? false : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: reduceMotion ? 0 : 0.18 }}
+            className="mobile-navigation lg:hidden"
+          >
             {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-lg font-medium text-nav hover:text-secondary"
-                onClick={() => setMobileMenuOpen(false)}
-              >
+              <a key={link.name} href={link.href} className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
                 {link.name}
               </a>
             ))}
             <a
               href="/resume.pdf"
               download="Snehal_Patil_Resume.pdf"
-              className="inline-flex items-center gap-2 text-lg font-medium text-primary"
+              className="mobile-resume-link"
               onClick={() => setMobileMenuOpen(false)}
             >
-              <Download className="w-4 h-4" />
-              Resume
+              <Download className="h-4 w-4" /> Download resume
             </a>
-            <div className="flex items-center gap-4 pt-4 border-t border-border">
-              <a href="https://github.com/snehal1931" target="_blank" rel="noreferrer" aria-label="GitHub" className="text-nav hover:text-secondary">
-                <FaGithub className="w-6 h-6" />
-              </a>
-              <a href="https://www.linkedin.com/in/snehal-patil-762373376/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="text-nav hover:text-secondary">
-                <FaLinkedin className="w-6 h-6" />
-              </a>
-            </div>
-          </div>
-        </motion.div>
-      )}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 }

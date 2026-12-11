@@ -1,17 +1,18 @@
 import { Navbar } from './components/Navbar';
 import { Hero } from './sections/Hero';
 import { About } from './sections/About';
-import { Education } from './sections/Education';
 import { Skills } from './sections/Skills';
 import { Projects } from './sections/Projects';
 import { OpenSource } from './sections/OpenSource';
 import { Achievements } from './sections/Achievements';
 import { Contact } from './sections/Contact';
 import { Footer } from './components/Footer';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { Journey } from './sections/Journey';
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 
 function App() {
   const { scrollYProgress } = useScroll();
+  const reduceMotion = useReducedMotion();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 30,
@@ -19,20 +20,21 @@ function App() {
   });
 
   return (
-    <div className="relative min-h-screen">
+    <div className="app-shell relative min-h-screen">
+      <a href="#main-content" className="skip-link">Skip to content</a>
       <motion.div
         className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-secondary to-highlight origin-left z-[100]"
-        style={{ scaleX }}
+        style={{ scaleX: reduceMotion ? scrollYProgress : scaleX }}
       />
 
       <Navbar />
 
-      <main>
+      <main id="main-content">
         <Hero />
         <About />
-        <Education />
         <Skills />
         <Projects />
+        <Journey />
         <OpenSource />
         <Achievements />
         <Contact />

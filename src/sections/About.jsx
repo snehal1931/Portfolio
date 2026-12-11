@@ -1,9 +1,11 @@
 import { Section } from '../components/Section';
 import { Card } from '../components/Card';
 import { ABOUT_DATA } from '../data/portfolioData';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 export function About() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <Section
       id="about"
@@ -27,10 +29,10 @@ export function About() {
               {ABOUT_DATA.highlights.map((highlight, index) => (
                 <motion.span
                   key={index}
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.05 }}
+                  transition={{ delay: reduceMotion ? 0 : index * 0.05, duration: reduceMotion ? 0 : 0.3 }}
                   className="px-4 py-2 rounded-full bg-background border border-border shadow-sm text-sm font-medium text-text hover:border-primary/50 hover:bg-primary/10 transition-colors"
                 >
                   {highlight}

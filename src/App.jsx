@@ -7,7 +7,8 @@ import { OpenSource } from './sections/OpenSource';
 import { Achievements } from './sections/Achievements';
 import { Contact } from './sections/Contact';
 import { Footer } from './components/Footer';
-import { Journey } from './sections/Journey';
+import { Experience } from './sections/Experience';
+import { Profiles } from './sections/Profiles';
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 
 function App() {
@@ -34,9 +35,10 @@ function App() {
         <About />
         <Skills />
         <Projects />
-        <Journey />
+        <Experience />
         <OpenSource />
         <Achievements />
+        <Profiles />
         <Contact />
       </main>
 

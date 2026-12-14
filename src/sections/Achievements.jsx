@@ -1,8 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Award, Code2, Trophy } from 'lucide-react';
+import { Award, Code2, Trophy } from 'lucide-react';
 import { Section } from '../components/Section';
 import { AnimatedCount } from '../components/AnimatedCount';
-import { ACHIEVEMENTS_DATA, CODING_PROFILE_URL } from '../data/portfolioData';
+import { ACHIEVEMENTS_DATA } from '../data/portfolioData';
 
 const icons = [Trophy, Code2, Award];
 
@@ -12,8 +12,8 @@ export function Achievements() {
   return (
     <Section
       id="achievements"
-      title="Proof of practice"
-      description="Competition recognition, consistent problem solving, and community participation—without unverified live-stat claims."
+      title="Achievements"
+      description="Competition recognition, open-source participation, and problem-solving milestones."
     >
       <div className="achievement-grid">
         {ACHIEVEMENTS_DATA.map((item, index) => {
@@ -37,17 +37,6 @@ export function Achievements() {
           );
         })}
       </div>
-
-      <div className="coding-profile-callout">
-        <div>
-          <p className="eyebrow">Coding profile</p>
-          <p className="mt-2 font-heading text-lg font-medium text-text">500+ problems solved through deliberate DSA practice.</p>
-        </div>
-        <a href={CODING_PROFILE_URL} target="_blank" rel="noreferrer" className="action-button action-button-secondary">
-          Visit Codolio <ArrowUpRight className="h-4 w-4" />
-        </a>
-      </div>
-      <p className="mt-4 text-xs text-muted">No contribution heatmap or live activity figures are shown because verified live activity data is not connected.</p>
     </Section>
   );
 }

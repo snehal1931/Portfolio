@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
-import { ExternalLink, Layers3 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Layers3 } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { Section } from '../components/Section';
 import { ProjectPreview } from '../components/ProjectPreview';
@@ -119,23 +119,50 @@ function ProjectCard({ project, index }) {
 }
 
 export function Projects() {
+  const carouselRef = useRef(null);
+  const reduceMotion = useReducedMotion();
   const projectOrder = [1, 2, 4, 3, 5, 6, 7];
   const projects = [...PROJECTS_DATA].sort((a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id));
+  const scrollCarousel = (direction) => {
+    if (!carouselRef.current) return;
+    carouselRef.current.scrollBy({
+      left: direction * carouselRef.current.clientWidth * 0.9,
+      behavior: reduceMotion ? 'auto' : 'smooth'
+    });
+  };
 
   return (
     <Section
       id="projects"
-      title="Selected work"
-      description="Seven projects exploring reliable backend systems, explainable AI, and useful software. Visuals are real screenshots where available; labeled diagrams are illustrations, not fabricated product captures."
+      title="Projects"
+      description="A selection of projects across backend systems, explainable AI, and useful software."
     >
-      <div className="mb-7 flex items-center gap-3 text-xs text-muted">
-        <span className="h-px w-8 bg-secondary/60" />
-        {String(projects.length).padStart(2, '0')} projects · source links shown only where available
+      <div className="mb-5 flex items-center justify-between gap-4">
+        <p className="flex items-center gap-3 text-xs text-muted">
+          <span className="h-px w-8 bg-secondary/60" />
+          {String(projects.length).padStart(2, '0')} projects
+        </p>
+        <div className="flex gap-2">
+          <button type="button" className="carousel-control" aria-label="Previous projects" onClick={() => scrollCarousel(-1)}>
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button type="button" className="carousel-control" aria-label="Next projects" onClick={() => scrollCarousel(1)}>
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
       </div>
-      <div className="grid gap-5 md:grid-cols-2 xl:gap-6">
-        {projects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} index={index} />
-        ))}
+      <div
+        className="project-carousel"
+        ref={carouselRef}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Projects"
+      >
+        <div className="project-track">
+          {projects.map((project, index) => (
+            <ProjectCard key={project.id} project={project} index={index} />
+          ))}
+        </div>
       </div>
     </Section>
   );

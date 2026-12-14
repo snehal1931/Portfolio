@@ -416,93 +416,19 @@
   text-transform: uppercase;
 }
 
-.skills-dashboard {
-  display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.4fr);
-  gap: 1.1rem;
-}
-
-.skills-radar-panel,
 .skills-inventory-panel,
 .project-card,
 .achievement-panel,
-.coding-profile-callout,
-.journey-entry {
+.experience-card,
+.profile-card {
   border: 1px solid rgb(148 163 184 / 13%);
   background: linear-gradient(145deg, rgb(16 23 37 / 88%), rgb(10 15 26 / 90%));
 }
 
-.skills-radar-panel,
 .skills-inventory-panel {
   min-width: 0;
   padding: 1.25rem;
   border-radius: 1rem;
-}
-
-.radar-legend {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: #9caabd;
-  font-size: 0.68rem;
-  white-space: nowrap;
-}
-
-.radar-legend span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #67e8f9;
-}
-
-.radar-chart-wrap {
-  width: 100%;
-  max-width: 340px;
-  margin: 0.6rem auto 0;
-}
-
-.radar-chart {
-  display: block;
-  width: 100%;
-  overflow: visible;
-}
-
-.radar-grid {
-  fill: none;
-  stroke: rgb(148 163 184 / 13%);
-  stroke-width: 1;
-}
-
-.radar-axis {
-  stroke: rgb(148 163 184 / 16%);
-  stroke-width: 1;
-}
-
-.radar-label {
-  fill: #8d9bb0;
-  font-family: Inter, sans-serif;
-  font-size: 9px;
-}
-
-.radar-label.is-active {
-  fill: #c4b5fd;
-}
-
-.radar-area {
-  fill: rgb(103 232 249 / 12%);
-  stroke: #67e8f9;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
-
-.radar-point {
-  fill: #c4b5fd;
-  stroke: #111827;
-  stroke-width: 1.5;
-}
-
-.radar-point.is-active {
-  fill: #67e8f9;
 }
 
 .skill-tabs {
@@ -557,38 +483,39 @@
   color: #7dd3e5;
 }
 
-.skill-count {
-  position: relative;
+.project-carousel {
+  overflow-x: auto;
+  padding: 0.15rem 0 1rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: rgb(167 139 250 / 35%) transparent;
+  scrollbar-width: thin;
+}
+
+.project-track {
+  display: flex;
+  gap: 1rem;
+}
+
+.project-track > .project-card {
+  flex: 0 0 calc(50% - 0.5rem);
+  scroll-snap-align: start;
+}
+
+.carousel-control {
   display: grid;
-  width: 32px;
-  height: 32px;
+  width: 42px;
+  height: 42px;
   place-items: center;
-  color: #718198;
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 0.68rem;
+  border: 1px solid rgb(148 163 184 / 20%);
+  border-radius: 0.7rem;
+  background: rgb(16 23 37 / 88%);
+  color: #c4b5fd;
+  transition: border-color 150ms ease, background 150ms ease;
 }
 
-.skill-count svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
-}
-
-.skill-ring-track,
-.skill-ring-value {
-  fill: none;
-  stroke-width: 2;
-}
-
-.skill-ring-track {
-  stroke: rgb(148 163 184 / 12%);
-}
-
-.skill-ring-value {
-  stroke: #67e8f9;
-  stroke-linecap: round;
+.carousel-control:hover {
+  border-color: rgb(167 139 250 / 48%);
+  background: rgb(167 139 250 / 9%);
 }
 
 .project-card {
@@ -913,53 +840,6 @@
   font-size: 0.7rem;
 }
 
-.journey-list {
-  max-width: 850px;
-}
-
-.journey-item {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
-  gap: 1rem;
-}
-
-.journey-rail {
-  position: relative;
-  display: flex;
-  justify-content: center;
-}
-
-.journey-rail::after {
-  position: absolute;
-  top: 12px;
-  bottom: -12px;
-  width: 1px;
-  background: linear-gradient(#7c6add, rgb(103 232 249 / 14%));
-  content: "";
-}
-
-.journey-item:last-child .journey-rail::after {
-  display: none;
-}
-
-.journey-node {
-  position: relative;
-  z-index: 1;
-  width: 11px;
-  height: 11px;
-  margin-top: 1.45rem;
-  border: 2px solid #c4b5fd;
-  border-radius: 50%;
-  background: #0a0e18;
-  box-shadow: 0 0 12px rgb(167 139 250 / 22%);
-}
-
-.journey-entry {
-  margin-bottom: 0.85rem;
-  padding: 1.2rem 1.25rem;
-  border-radius: 0.85rem;
-}
-
 .achievement-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1009,14 +889,49 @@
   color: #67e8f9;
 }
 
-.coding-profile-callout {
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.experience-card {
+  padding: 1.25rem;
+  border-radius: 1rem;
+}
+
+.experience-icon,
+.profile-card-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(103 232 249 / 18%);
+  border-radius: 0.7rem;
+  background: rgb(103 232 249 / 7%);
+  color: #67e8f9;
+}
+
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.profile-card {
   display: flex;
+  min-width: 0;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin-top: 1rem;
-  padding: 1.25rem 1.4rem;
+  gap: 0.85rem;
+  padding: 1rem;
   border-radius: 0.9rem;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-2px);
+  border-color: rgb(167 139 250 / 40%);
 }
 
 @keyframes gradient-drift {
@@ -1033,19 +948,8 @@
     height: 68px;
   }
 
-  .skills-dashboard {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .skills-radar-panel {
-    display: grid;
-    grid-template-columns: minmax(0, 0.78fr) minmax(0, 0.75fr);
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .skills-radar-panel > .border-t {
-    grid-column: 1 / -1;
+  .project-track > .project-card {
+    flex-basis: 82%;
   }
 }
 
@@ -1072,18 +976,14 @@
     margin-top: 1.5rem;
   }
 
-  .skills-radar-panel {
-    display: block;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .radar-chart-wrap {
-    max-width: 320px;
-    margin-top: 0.8rem;
+  .project-track > .project-card {
+    flex-basis: 100%;
   }
 
   .skill-group-grid,
-  .achievement-grid {
+  .achievement-grid,
+  .experience-grid,
+  .profiles-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1121,14 +1021,6 @@
     min-height: auto;
   }
 
-  .coding-profile-callout {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .journey-entry {
-    padding: 1rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

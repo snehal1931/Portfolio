@@ -12,19 +12,7 @@ export const ABOUT_DATA = {
     'I am a third-year B.Tech student in Artificial Intelligence and Machine Learning at Walchand College of Engineering, Sangli. My academic foundation is in AI/ML, software engineering, and problem solving, and I am actively building practical projects that connect intelligent systems with real-world engineering needs.',
 
   objective:
-    'I am interested in software engineering, backend development, and AI/ML engineering opportunities where I can work on scalable systems, learn from real-world problem solving, and contribute to product-oriented development.',
-
-  highlights: [
-    'AI/ML',
-    'Java Backend',
-    'Spring Boot',
-    'Software Engineering',
-    'DSA',
-    'DBMS',
-    'Problem Solving',
-    'Backend Architecture',
-    'Continuous Learning'
-  ]
+    'I am interested in software engineering, backend development, and AI/ML engineering opportunities where I can work on scalable systems, learn from real-world problem solving, and contribute to product-oriented development.'
 };
 
 export const SKILLS_DATA = [
@@ -57,33 +45,6 @@ export const SKILLS_DATA = [
     category: 'Fundamentals',
     icon: Cpu,
     skills: ['Data Structures & Algorithms', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks']
-  }
-];
-
-export const JOURNEY_DATA = [
-  {
-    date: '2024 — 2028',
-    title: 'B.Tech · Artificial Intelligence & Machine Learning',
-    place: 'Walchand College of Engineering, Sangli',
-    detail: 'Building a foundation in AI/ML, software engineering, and problem solving. Current CGPA: 8.16.'
-  },
-  {
-    date: '2025',
-    title: 'Hacktoberfest',
-    place: 'Open-source participation',
-    detail: 'Contributed to open-source projects and learned through community collaboration.'
-  },
-  {
-    date: '15 Oct 2026',
-    title: 'Second prize · Code Vision Competition',
-    place: 'IMPETUS 2K26 · Sharad Institute of Technology, Yadrav',
-    detail: 'Recognized in the Code Vision Competition.'
-  },
-  {
-    date: 'Ongoing',
-    title: 'Applied project work',
-    place: 'AI/ML · Java backend · full-stack',
-    detail: 'Building and documenting projects including SchemaSentinel, Cognilend, ResQNet, MERN Employee Records, Phishing Detection, EDCMS, and Skill Lens. Dates are not published; project chronology is not inferred.'
   }
 ];
 
@@ -297,6 +258,33 @@ export const ACHIEVEMENTS_DATA = [
 ];
 
 export const CODING_PROFILE_URL = 'https://codolio.com/profile/tutfle';
+
+export const EXPERIENCE_DATA = [
+  {
+    role: 'Management Executive',
+    organization: 'GDG on Campus, Sangli'
+  },
+  {
+    role: 'Public Relations Officer',
+    organization: 'ASTRA Club'
+  },
+  {
+    role: 'Student Council Member',
+    organization: 'Walchand College of Engineering, Sangli'
+  },
+  {
+    role: 'Girl Representative',
+    organization: '2024–2025'
+  }
+];
+
+export const CODING_PROFILES_DATA = [
+  { name: 'Codolio', url: CODING_PROFILE_URL, handle: 'tutfle' },
+  { name: 'LeetCode', url: 'https://leetcode.com/u/snehal1931/', handle: 'snehal1931' },
+  { name: 'Codeforces', url: 'https://codeforces.com/profile/snehal1931', handle: 'snehal1931' },
+  { name: 'CodeChef', url: 'https://www.codechef.com/users/snehal1931', handle: 'snehal1931' },
+  { name: 'GitHub', url: 'https://github.com/snehal1931', handle: 'snehal1931' }
+];
 
 export const LEARNING_DATA = [
   {
